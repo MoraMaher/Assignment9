@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="icon" href="img/favicon.png">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <header class="py-3  shadow-header top-fixed bg-white">
+        <div class="container ">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="icon rounded-3 d-flex align-items-center justify-content-center">
+                        <i class="fa fa-address-book fs-5 "></i>
+                    </div>
+                    <div>
+                        <h1 class="h4 mb-1 fw-bold text-dark">Contact<span class="hub">Hub</span></h1>
+                        <p class="mb-0 text-muted small">Smart Contact Manager</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-4">
+                    <button id="openForm" type="button"
+                        class="btny rounded-3 py-2 px-3 fw-bold  d-flex  align-items-center gap-2"> <i
+                            class="fa fa-plus"></i> Add Contact</button>
+                    <span class="bttn text-secondary "><i class="fa fa-bell"></i></span>
+                    <span class=" bttn text-secondary"><i class="fa-solid fa-gear"></i></span>
+                    <img src="img/avatar-4.jpg" alt="Profile" class="profile-avatar rounded-3">
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="total">
+        <div class="container">
+            <div class="p-4">
+                <div class="d-flex align-items-center justify-content-between ">
+                    <div class="d-flex p-3 rounded-4 gap-3  w30 bg-white">
+                        <div class="icon2 rounded-4 d-flex align-items-center justify-content-center">
+                            <i class="fa fa-users fs-6 "></i>
+                        </div>
+                        <div>
+                            <p class="text-secondary fs8 text-uppercase">TOTAL</p>
+                            <span id="total-count" class="fw-bolder fs-4">0</span>
+                        </div>
+                    </div>
+                    <div class="d-flex p-3 rounded-4 gap-3  w30 bg-white">
+                        <div class="icon3 rounded-4 d-flex align-items-center justify-content-center">
+                            <i class="fa fa-star fs-6 "></i>
+                        </div>
+                        <div>
+                            <p class="text-secondary fs8 text-uppercase">Favorites</p>
+                            <span id="favorite-count" class="fw-bolder fs-4">0</span>
+                        </div>
+                    </div>
+                    <div class="d-flex p-3 rounded-4 gap-3  w30 bg-white">
+                        <div class="icon4 rounded-4 d-flex align-items-center justify-content-center">
+                            <i class="fa fa-heart-pulse fs-6 "></i>
+                        </div>
+                        <div>
+                            <p class="text-secondary fs8 text-uppercase ">Emergency</p>
+                            <span id="emar-count" class="fw-bolder fs-4">0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row  mt-4">
+                <div class="col-xl-9">
+                    <div class="mb-3">
+                        <h2 class="fw-bolder fs-2">All Contacts</h2>
+                        <p class="text-secondary">Manage and organize your 0 contacts</p>
+                    </div>
+                    <div class="position-relative">
+                        <i class="fa-solid fa-magnifying-glass position-absolute top-50 translate-middle-y text-secondary fs-5"
+                            style="left: 15px;"></i>
+                        <input id="searchinput" oninput="searchitem()" class="ps-5 w-100 rounded-4 p-3  shadow-sm" type="text"
+                            placeholder="Search by name, phone, or email...">
+
+                    </div>
+                    <!-- <div class="m-auto d-flex align-items-center justify-content-center mt-5 " >
+        <div  >
+            <div class="  icon6 m-auto  d-flex justify-content-center rounded-4 bg-secondary-subtle align-items-center">
+                <i class=" fs-1  fa fa-address-book"></i>
+            </div>
+            <div class="text-center mt-4">
+                <p class="fs-2 text-secondary">No contacts found</p>
+                <p class="fs-4 text-light-emphasis">Click "Add Contact" to get started</p>
+            </div>
+        </div>
+    </div> -->
+                    <div class="pt-5 d-flex flex-wrap" id="contacts">
+                        <!-- <div class="col-12 col-sm-6 p-2">
+                            <div class="p-3 shadow rounded-4">
+                                <div>
+                                    <div class="d-flex gap-3 align-items-start">
+                                         <i class="fa fa-user fs-2 text-white rounded-circle d-flex align-items-center justify-content-center user "></i>
+                                        <div>
+                                            <h3 class="fs-5">fff</h3>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="bg-primary bg-opacity-10 py-1 px-2 fit-content rounded-3">
+                                                    <i class="fa-solid fa-phone text-primary small"></i>
+                                                </div>
+                                                <span class="text-secondary fw-medium">0127122203</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 d-flex align-items-center gap-2">
+                                        <div class="bg-main p-1  fit-content rounded-2">
+                                            <i class="fa-solid fa-envelope text-purple small"></i>
+                                        </div>
+                                        <span class="text-secondary ">gg@dsadsd</span>
+                                    </div>
+                                    <div class="pt-2 d-flex align-items-center gap-2">
+                                        <div class="bg-success bg-opacity-10 p-1  fit-content rounded-2">
+                                            <i class="fa-solid fa-location-dot text-success small"></i>
+                                        </div>
+                                        <span class="text-secondary ">matroh</span>
+                                    </div>
+                                    <div class="py-2 d-flex align-items-center gap-2">
+                                        <div class="bg-main px-2 p-1  fit-content rounded-2">
+                                            <span class="small text-purple ">work</span>
+                                        </div>
+                                        <div class="py-3">
+                                            <div class="bg-danger bg-opacity-10 px-2 p-1 d-none fit-content rounded-2">
+                                                <span class="small text-danger ">emargency</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="  pt-3">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex gap-3">
+                                                <div class="bg-success bg-opacity-10 py-1 px-2 rounded-2 fit-content">
+                                                 <a href="tel">   <i class="fa-solid fa-phone text-success small"></i></a>
+                                                </div>
+                                                <div class="bg-main bg-opacity-10 py-1 px-2 fit-content rounded-2">
+                                              <a href="mailto">  <i class="fa-solid fa-envelope text-purple small"></i></a>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-3 align-items-center">
+                                                <button class="bg-transparent border-0 ">
+                                                    <i class="fa-regular fa-star text-secondary"></i>
+                                                </button>
+                                                 <button class="bg-transparent border-0 ">
+                                                    <i class="fa-regular fa-heart text-secondary"></i>
+                                                </button>
+                                                 <button class="bg-transparent border-0 pp">
+                                                    <i class="fa-solid fa-pen "></i>
+                                                </button>
+                                                 <button class="bg-transparent border-0 tt">
+                                                    <i class="fa-solid fa-trash  "></i>
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div> -->
+                    </div>
+
+                </div>
+               <aside class="col-xl-3">
+                            <div class=" rounded-4 shadow">
+                                <div class="p-3 bg-warning-subtle rounded-top-4">
+                                    <div class=" d-flex gap-3 align-items-center  ">
+                                        <div class="icon3  text-white rounded-4 d-flex justify-content-center align-items-center"><i class="fa-solid fa-star fs-6"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-black fs-6">Favorites</p>
+                                            <p class="text-secondary fs8">Quick access to starred contacts</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div id="favlist" class="p-3 mt-3">
+                                    <div class="text-center">
+                                        <p class="text-secondary p-3 fw-bold">No favorites yet</p>
+                                    </div>
+                                    <!-- <div class="pointer d-flex  gap-3 align-items-center bg-gray p-2 rounded-3">
+                                        <div class="icon3  text-white rounded-4 d-flex justify-content-center align-items-center"><i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="d-flex gap7  ">
+                                            <div>
+                                                <h4 class="h6 m-0 ">name</h4>
+                                                <p class="h6 m-0 text-secondary"> number</p>
+                                            </div>
+                                            <a class="bg-success-subtle rounded-3  p-2 h6 text-success "
+                                                href="tel:0555555"><i class="fa-solid fa-phone"></i></a>
+                                        </div>
+                                    </div> -->
+                                    
+                                </div>
+                            </div>
+                            <div class=" rounded-4 shadow mt-4">
+                                <div class="p-3 bg-danger-subtle rounded-top-4">
+                                    <div class=" d-flex gap-3 align-items-center  ">
+                                        <div class="icon4 text-white rounded-4 d-flex justify-content-center align-items-center"><i class="fa-solid fa-heart-pulse  fs-6"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-black fs-6">Emergency</p>
+                                            <p class="text-secondary fs8">Important contacts for urgent calls</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div id="emarlist" class="p-3 mt-3">
+                                    <div class=" text-center ">
+                                        <p class="text-secondary p-3 fw-bold">No emergency contacts</p>
+                                    </div>
+                                    <!-- <div class="pointer d-flex  gap-3 align-items-center bg-gray2 p-2 rounded-3 ">
+                                        <div class="icon4  text-white rounded-4 d-flex justify-content-center align-items-center"><i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <div class="d-flex gap7 ">
+                                            <div>
+                                                <h4 class="h6 m-0 ">name</h4>
+                                                <p class="h6 m-0 text-secondary"> number</p>
+                                            </div>
+                                            <a class="bg-danger-subtle rounded-3  p-2 h6 text-danger"
+                                                href="tel:0555555"><i class="fa-solid fa-phone"></i></a>
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+
+                        </aside>
+
+            </div>
+    </section>
+
+    <!-- overlay -->
+    <div class=" overlay d-none">
+        <div class="w-25 p-4 rounded-4 shadow position-fixed start-50 top-50 translate-middle bg-white mt-3">
+            <div class="">
+                <div class="d-flex justify-content-between align-items-center  mb-5 border-bottom">
+                    <h3 class="fw-bolder ">Add New Contact</h3>
+                    <button id="closeForm" class=" text-secondary bg-white "><i class="fa fa-xmark"></i></button>
+                </div>
+            </div>
+            <form>
+                <div class="d-flex flex-column align-items-center gap-3 mb-4">
+                    <div>
+                        <i
+                            class="fa fa-user fs-2 text-white rounded-circle d-flex align-items-center justify-content-center user "></i>
+                    </div>
+                    <label for="userimg" class="pointer text-secondary "><i class="fa-solid fa-camera me-2"></i>Change
+                        Photo</label>
+                    <input type="file" id="userimg" hidden>
+                </div>
+                <div class="mb-4">
+                    <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control  bg-light " id="fullName" placeholder="Enter full name">
+             <p id="nameError" class="d-none text-danger">Name should contain only letters and spaces (3-50
+                        characters)</p>
+                </div>
+                <div class="mb-4">
+                    <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control bg-light  " id="phoneNumber" placeholder="e.g., 01012345678">
+                    <p id="phoneError" class="d-none text-danger">Please enter a valid Egyptian phone number</p>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control bg-light  " id="emailAdd" placeholder="name@example.com">
+                    <p id="emailError" class="d-none text-danger">Please enter a valid email address</p>
+                </div>
+                <div class="mb-4">
+                    <label for="address" class="form-label"> Address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control bg-light  " id="Address" placeholder="Enter address">
+
+                </div>
+                <div class="mb-4">
+                    <label for="group" class="form-label  "> Group </label>
+                    <select id="Group" class="form-select bg-light" aria-label="Default select example">
+                        <option value="">Select a group</option>
+                        <option value="family">Family</option>
+                        <option value="friends">Friends</option>
+                        <option value="work">Work</option>
+                        <option value="school">School</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="note" class="form-label ">Note</label>
+                    <textarea style="resize: none;" class="form-control bg-light" id="Note" rows="2"
+                        placeholder="Enter any note"></textarea>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="favoriteCheckbox" value="option1">
+                    <label class="form-check-label pointer" for="favoriteCheckbox"><i
+                            class="fa-solid fa-star text-warning me-2"></i>Favorite</label>
+                </div>
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input" type="checkbox" id="emergencyCheckbox" value="option2">
+                    <label class="form-check-label pointer" for="emergencyCheckbox"><i
+                            class="fa-solid fa-heart-pulse text-danger me-2"></i>Emergency</label>
+                </div>
+                <div class="mt-4 text-center">
+                    <button id="closeForm" type="button" class="btn btn-light py-2 px-4 me-3">Cancel</button>
+                    <button onclick="Addcontact()" id="saveContact" type="button" class="btn btn-primary btnyr "><i
+                            class="fa-solid fa-check me-2"></i>Save Contact</button>
+                                <button id="updateContact" onclick="updatecontactbtn()" type="button"
+                            class="btn btn-primary d-none">
+                            <i class="fa-solid fa-check me-2"></i>Update Contact
+                        </button>
+                </div>
+
+            </form>
+
+
+        </div>
+
+    </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
